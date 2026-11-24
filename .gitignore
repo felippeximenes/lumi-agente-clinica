@@ -1,0 +1,13 @@
+# Segredos — NUNCA commitar
+.env
+*.env
+credentials*.json
+*token*.txt
+
+# Exports do n8n antes de limpar
+workflows/raw/
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/settings.json
