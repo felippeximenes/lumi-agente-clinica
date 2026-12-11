@@ -22,7 +22,11 @@ Colocar o modelo para conversar com a cliente, com memória por número.
 - Credencial: **OpenAI** (a mesma chave usada na transcrição da Etapa 03)
 - Modelo: o mais recente da linha **Sol** disponível na lista do nó — bom equilíbrio entre qualidade e custo para seguir regras e usar ferramentas
 - Alternativa mais barata: linha **Luna**, se a clínica recebe muitas perguntas simples e repetidas
-- Temperature: `0.3` (respostas mais consistentes, menos invenção)
+- **Use Responses API: ligado** (padrão no nó novo)
+
+> ⚠️ Lições do primeiro teste:
+> - Modelos com raciocínio (linha Sol) **não aceitam ferramentas pela API antiga** (`/chat/completions`). Use o nó *OpenAI Chat Model* atual com **Use Responses API** ligado.
+> - O nó **AI Agent** precisa estar na versão mais recente (3.x). A 1.7 recusa esses modelos. Se importar um fluxo antigo: botão direito no nó → *Replace* → *AI Agent*.
 
 > Vantagem: uma única conta e uma única chave (OpenAI) para o agente **e** para os áudios.
 

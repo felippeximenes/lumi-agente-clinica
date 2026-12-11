@@ -45,14 +45,16 @@ nodes = [
         ]},
         "options": {},
     }, notesInFlow=True, notes="Na versão WhatsApp, este nó recebe os dados do WhatsApp Trigger."),
-    node("Lumi", "@n8n/n8n-nodes-langchain.agent", 1.7, [460, 0], {
+    node("Lumi", "@n8n/n8n-nodes-langchain.agent", 3.1, [460, 0], {
         "promptType": "define",
         "text": "={{ $json.texto }}",
         "options": {"systemMessage": "=" + SYSTEM_PROMPT, "maxIterations": 10},
     }),
-    node("OpenAI", "@n8n/n8n-nodes-langchain.lmChatOpenAi", 1.2, [260, 260], {
-        "model": {"__rl": True, "mode": "list", "value": "gpt-4.1-mini"},
-        "options": {"temperature": 0.3},
+    # v1.3 usa a Responses API (obrigatória para modelos com raciocínio + ferramentas)
+    node("OpenAI", "@n8n/n8n-nodes-langchain.lmChatOpenAi", 1.3, [260, 260], {
+        "model": {"__rl": True, "mode": "list", "value": "gpt-6.2-sol"},
+        "builtInTools": {},
+        "options": {},
     }),
     node("Memória", "@n8n/n8n-nodes-langchain.memoryBufferWindow", 1.3, [420, 260], {
         "sessionIdType": "customKey",

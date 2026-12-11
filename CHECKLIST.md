@@ -17,11 +17,11 @@
 - [ ] 02 · Switch texto/áudio
 - [ ] 02 · Webhook inscrito (`subscribed_apps` → success)
 - [ ] 03 · Download de mídia + transcrição `gpt-transcribe`
-- [ ] 04 · AI Agent + OpenAI GPT + Simple Memory (20)
-- [ ] 05 · ver_ocupados · conferir_horario · marcar_horario
-- [ ] 06 · Planilha "Agendamentos" (6 colunas)
+- [x] 04 · AI Agent + OpenAI GPT + Simple Memory (20) — testado via Chat Trigger
+- [x] 05 · ver_ocupados · conferir_horario · marcar_horario
+- [x] 06 · Planilha "Agendamentos" (6 colunas)
 - [ ] 06 · registrar_planilha · enviar_localizacao · resposta final
-- [ ] 07 · avisar_recepcao (Gmail)
+- [ ] 07 · avisar_recepcao (Gmail) — conectado, falta testar
 
 ## Fluxo 2 — Lembretes
 - [ ] 08 · Template `lembrete_horario` (Utility) aprovado
@@ -29,7 +29,7 @@
 
 ## Testes
 - [ ] Áudio → 2 horários
-- [ ] Confirmação → evento + linha + pino
+- [x] Confirmação → evento + linha (pino depende do WhatsApp)
 - [ ] Conflito de horário
 - [ ] Dúvida de saúde → recepção
 - [ ] Remarcação → recepção
