@@ -25,14 +25,15 @@
 
 ## Fluxo 2 — Lembretes
 - [ ] 08 · Template `lembrete_horario` (Utility) aprovado
-- [ ] 08 · Schedule 10h → Calendar amanhã → Filter → Template
+- [x] 08 · Schedule 10h → Calendar amanhã → Filter → Dados (testado)
+- [ ] 08 · Nó WhatsApp Send Template (depende da Meta)
 
 ## Testes
 - [ ] Áudio → 2 horários
 - [x] Confirmação → evento + linha (pino depende do WhatsApp)
 - [x] Conflito de horário
 - [x] Dúvida de saúde → recepção
-- [ ] Remarcação → recepção
+- [x] Remarcação → recepção
 - [x] Fora do escopo → recusa educada
 
 ## Produção
