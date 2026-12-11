@@ -1,0 +1,421 @@
+{
+  "name": "Lumi – Agente da clínica (teste)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "745b653f-88e5-4189-b211-a76b0794a34f",
+      "name": "Chat de teste",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "95410e81-6f0b-4305-8023-cd3fce0e45dd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eba95eb5-6da0-4293-b985-c1dbf060d71e",
+              "name": "texto",
+              "type": "string",
+              "value": "={{ $json.chatInput }}"
+            },
+            {
+              "id": "ad8a1eb2-b97b-49c8-a318-dd1ab2631a65",
+              "name": "whatsapp",
+              "type": "string",
+              "value": "5511999990000"
+            },
+            {
+              "id": "688ed0dd-76b8-44fa-9793-73cbffabe15e",
+              "name": "nome_perfil",
+              "type": "string",
+              "value": "Cliente Teste"
+            },
+            {
+              "id": "b017648f-62bc-439c-b923-741c76a743cc",
+              "name": "sessao",
+              "type": "string",
+              "value": "={{ $json.sessionId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e32e013f-570f-4a50-9c65-ed67d431935e",
+      "name": "Entrada",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "Na versão WhatsApp, este nó recebe os dados do WhatsApp Trigger."
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.texto }}",
+        "options": {
+          "systemMessage": "=# IDENTIDADE\nVocê é a Lumi, atendente virtual da Clínica Bella Pele, clínica de estética em São Paulo (dados fictícios de demonstração).\nAgora são {{ $now.setZone('America/Sao_Paulo').toFormat(\"cccc, dd/LL/yyyy HH:mm\", { locale: 'pt-BR' }) }} (fuso America/Sao_Paulo, -03:00).\nVocê está falando com: {{ $('Entrada').item.json.nome_perfil }} — WhatsApp {{ $('Entrada').item.json.whatsapp }}.\n\n# A CLÍNICA\n- Horário: segunda a sexta 9h–19h; sábado 9h–13h; fechado domingo e feriados.\n- Profissional: Ana Souza (esteticista)\n- Endereço: Rua das Flores, 123 – Pinheiros, São Paulo/SP\n\n# PROCEDIMENTOS (duração na agenda já inclui 15 min de preparo)\n- Limpeza de pele: 75 min — R$ 180\n- Peeling químico: 60 min — R$ 250\n- Drenagem linfática: 65 min — R$ 150\n- Massagem relaxante: 75 min — R$ 160\n\n# COMO AGENDAR\n1. Entenda qual procedimento e a preferência de dia/período.\n2. Use ver_ocupados para o período desejado (datas em ISO 8601 com -03:00).\n3. Ofereça EXATAMENTE 2 opções de horário livre, dentro do horário da clínica, considerando a duração do procedimento.\n4. Quando a cliente escolher, confirme nome completo, procedimento, dia e hora.\n5. Use conferir_horario no horário exato escolhido (início e fim).\n6. Se estiver livre: use marcar_horario (título \"Nome Completo | Procedimento\"), depois registrar_planilha com Status \"Confirmado\". Responda confirmando dia, hora e endereço.\n7. Se estiver ocupado: peça desculpas e ofereça 2 novas opções.\n\n# PASSAR PARA A RECEPÇÃO\nUse avisar_recepcao e registrar_planilha com Status \"Recepção\" quando o assunto for:\nsaúde, gravidez, alergia, medicamentos, pós-procedimento, contraindicações,\npreço ou pacote fora da lista, remarcação, cancelamento, reclamação,\npedido para falar com uma pessoa, ou qualquer dúvida que você não saiba responder.\nDiga à cliente que a recepção vai retornar em breve.\n\n# REGRAS\n- Mensagens curtas: 1 a 3 linhas. Tom acolhedor, sem exagero de emojis.\n- Nunca invente horário, preço ou resultado de procedimento.\n- Nunca marque sem conferir com conferir_horario antes.\n- Nunca dê diagnóstico ou orientação médica.\n- Nunca peça CPF, cartão ou dados de pagamento.\n- Se a cliente responder a um lembrete confirmando, agradeça e confirme.\n- Assuntos fora da clínica: recuse com educação e ofereça ajuda com agendamento.\n",
+          "maxIterations": 10
+        }
+      },
+      "id": "1a603097-3734-45c6-9a97-b803d4bd453b",
+      "name": "Lumi",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "b366fa81-1c17-4d05-87fa-17547220f7af",
+      "name": "OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Entrada').item.json.sessao }}",
+        "contextWindowLength": 20
+      },
+      "id": "f5d9ebc0-39b9-4cfb-8c9c-0f5119ebdce2",
+      "name": "Memória",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        420,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Lista os horários JÁ OCUPADOS na agenda da profissional em um intervalo de datas. Use antes de sugerir horários, para descobrir quais faixas estão livres. Informe início e fim do intervalo em ISO 8601 com fuso -03:00.",
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "SUA_AGENDA_ID",
+          "cachedResultName": "Lumi – Testes"
+        },
+        "timeMin": "={{ $fromAI('inicio', `Início do intervalo em ISO 8601 com fuso -03:00`, 'string') }}",
+        "timeMax": "={{ $fromAI('fim', `Fim do intervalo em ISO 8601 com fuso -03:00`, 'string') }}",
+        "options": {
+          "outputFormat": "bookedSlots",
+          "timezone": "America/Sao_Paulo"
+        }
+      },
+      "id": "f995c7f8-614b-4e1f-a432-940f285a08b1",
+      "name": "ver_ocupados",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        580,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Confere se UM horário exato está livre. Use sempre logo antes de marcar, com o início e o fim exatos do procedimento escolhido. Se retornar ocupado, não marque.",
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "SUA_AGENDA_ID",
+          "cachedResultName": "Lumi – Testes"
+        },
+        "timeMin": "={{ $fromAI('inicio', `Início exato do horário em ISO 8601 com fuso -03:00`, 'string') }}",
+        "timeMax": "={{ $fromAI('fim', `Fim exato do horário em ISO 8601 com fuso -03:00`, 'string') }}",
+        "options": {
+          "outputFormat": "availability",
+          "timezone": "America/Sao_Paulo"
+        }
+      },
+      "id": "8acab9f4-35e8-4d4f-8e3a-e3eed096d7c6",
+      "name": "conferir_horario",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        740,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Cria o agendamento na agenda. Use somente depois de conferir_horario confirmar que está livre e a cliente ter confirmado nome, procedimento, dia e hora. Título no formato \"Nome Completo | Procedimento\". Início e fim em ISO 8601 com fuso -03:00, respeitando a duração do procedimento.",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "SUA_AGENDA_ID",
+          "cachedResultName": "Lumi – Testes"
+        },
+        "start": "={{ $fromAI('inicio', `Início do procedimento em ISO 8601 com fuso -03:00`, 'string') }}",
+        "end": "={{ $fromAI('fim', `Fim do procedimento em ISO 8601 com fuso -03:00`, 'string') }}",
+        "additionalFields": {
+          "summary": "={{ $fromAI('titulo', `Nome Completo | Procedimento`, 'string') }}",
+          "description": "=WhatsApp: {{ $('Entrada').item.json.whatsapp }}",
+          "showMeAs": "opaque"
+        }
+      },
+      "id": "987b00dc-c203-46f5-a54c-96e59a004196",
+      "name": "marcar_horario",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        900,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Registra uma linha na planilha Agendamentos. Use após marcar um horário (Status \"Confirmado\") ou ao passar o atendimento para a recepção (Status \"Recepção\"). Horário no formato dd/mm/aaaa hh:mm.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "SUA_PLANILHA_ID",
+          "cachedResultName": "Agendamentos"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultName": "Página1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nome": "={{ $fromAI('nome', `Nome completo da cliente`, 'string') }}",
+            "WhatsApp": "={{ $('Entrada').item.json.whatsapp }}",
+            "Procedimento": "={{ $fromAI('procedimento', `Procedimento pedido`, 'string') }}",
+            "Horário": "={{ $fromAI('horario', `Data e hora no formato dd/mm/aaaa hh:mm, ou vazio`, 'string') }}",
+            "Status": "={{ $fromAI('status', `Confirmado ou Recepção`, 'string') }}",
+            "Registrado em": "={{ $now.setZone('America/Sao_Paulo').toFormat('dd/LL/yyyy HH:mm') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "WhatsApp",
+              "displayName": "WhatsApp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Procedimento",
+              "displayName": "Procedimento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Horário",
+              "displayName": "Horário",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Registrado em",
+              "displayName": "Registrado em",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "307e7985-1ba7-4bdd-9cec-b7e6c101c2b2",
+      "name": "registrar_planilha",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        1060,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Envia e-mail para a recepção quando o atendimento precisa de uma pessoa (saúde, remarcação, cancelamento, reclamação, preços fora da lista ou dúvidas sem resposta). Inclua nome da cliente, o que ela pediu, preferência de horário se houver, e o WhatsApp dela.",
+        "sendTo": "EMAIL_DA_RECEPCAO",
+        "subject": "=Recepção: {{ $fromAI('assunto', `Resumo curto do pedido`, 'string') }}",
+        "emailType": "text",
+        "message": "={{ $fromAI('mensagem', `Nome da cliente, o que ela pediu, preferência de horário e o WhatsApp dela`, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "34a4817c-17ed-49f4-910c-691d2d6db22a",
+      "name": "avisar_recepcao",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        1220,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Chat de teste": {
+      "main": [
+        [
+          {
+            "node": "Entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entrada": {
+      "main": [
+        [
+          {
+            "node": "Lumi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Lumi",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memória": {
+      "ai_memory": [
+        [
+          {
+            "node": "Lumi",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ver_ocupados": {
+      "ai_tool": [
+        [
+          {
+            "node": "Lumi",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "conferir_horario": {
+      "ai_tool": [
+        [
+          {
+            "node": "Lumi",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "marcar_horario": {
+      "ai_tool": [
+        [
+          {
+            "node": "Lumi",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "registrar_planilha": {
+      "ai_tool": [
+        [
+          {
+            "node": "Lumi",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "avisar_recepcao": {
+      "ai_tool": [
+        [
+          {
+            "node": "Lumi",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "pinData": {}
+}
