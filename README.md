@@ -101,10 +101,6 @@ lumi-agente-clinica/
 
 > Preços de referência de nov/2026. Confira os valores atuais antes de orçar para um cliente.
 
-## Créditos
-
-Projeto construído a partir do guia "Fluxo de agente para clínica" da AlavancaX.
-
 ## Licença
 
 MIT
