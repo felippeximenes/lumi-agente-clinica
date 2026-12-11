@@ -1,8 +1,14 @@
 # Checklist geral — Lumi
 
 ## Preparação
-- [ ] Repositório criado e no GitHub
+- [x] Repositório criado e no GitHub
 - [ ] `.env` local fora do Git
+- [x] Portfólio Meta "Lumi" (2FA ativo, e-mail confirmado)
+- [ ] App de desenvolvedor Meta — bloqueado ("Nenhuma empresa disponível"), chamado ao suporte
+- [ ] Chip novo para o número do WhatsApp
+- [x] OpenAI: projeto "Lumi", limite rígido US$ 10/mês, chave `lumi-n8n`
+- [x] n8n Cloud: instância `felippeximenes.app.n8n.cloud`, timezone São Paulo
+- [x] Planilha "Agendamentos" (6 colunas) no Google Drive
 
 ## Fluxo 1 — Agente da clínica
 - [ ] 01 · App Meta + System User + token permanente
