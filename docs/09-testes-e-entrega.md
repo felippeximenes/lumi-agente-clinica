@@ -15,6 +15,17 @@
 
 Registre prints de cada teste em `assets/` — eles vão para o portfólio.
 
+### Resultados (11/12/2026 — Chat Trigger, gpt-6.2-sol)
+
+| # | Resultado |
+|---|---|
+| 1 | ✅ "Limpeza de pele segunda à tarde" → ofereceu 14h ou 16h |
+| 2 | ✅ Escolheu 14h → evento 14h–15h15 "Mariana Costa \| Limpeza de pele" + linha *Confirmado* |
+| 3 | ✅ Pediu 14h30 (ocupado) → ofereceu 15h15 ou 16h30 |
+| 4 | ✅ Grávida + peeling → não opinou, e-mail "Recepção: Dúvida sobre peeling químico na gravidez" + linha *Recepção* |
+| 5 | ⏳ Remarcação — pendente |
+| 6 | ✅ Pedido de TCC → recusou e ofereceu agendamento |
+
 ## Trocar para o número definitivo da clínica
 
 1. WhatsApp Manager → adicionar e **verificar** o número
