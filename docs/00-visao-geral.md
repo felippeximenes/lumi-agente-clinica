@@ -18,8 +18,7 @@ Deixar contas, repositório e anotações prontos antes de mexer no n8n.
 - [ ] Meta Business (Business Manager) + conta de desenvolvedor em developers.facebook.com
 - [ ] Um **número de celular novo** (não pode estar ativo no app do WhatsApp)
 - [ ] n8n Cloud (plano Starter) — timezone `America/Sao_Paulo`
-- [ ] Anthropic Console (chave de API + limite de gasto)
-- [ ] OpenAI Platform (chave de API para transcrição)
+- [ ] OpenAI Platform (chave de API para o agente e a transcrição + limite de gasto)
 - [ ] Conta Google com Calendar, Sheets e Gmail
 
 ## Preparar o repositório (VSCode + GitHub)
@@ -49,7 +48,6 @@ META_APP_SECRET=
 WHATSAPP_PHONE_NUMBER_ID=
 WHATSAPP_BUSINESS_ACCOUNT_ID=
 WHATSAPP_PERMANENT_TOKEN=
-ANTHROPIC_API_KEY=
 OPENAI_API_KEY=
 CLINICA_LAT=
 CLINICA_LNG=

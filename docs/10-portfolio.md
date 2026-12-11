@@ -38,7 +38,7 @@ Busca rápida antes do commit (VSCode → Ctrl+Shift+F):
 feat(etapa-01): configura WhatsApp Cloud API e credenciais
 feat(etapa-02): adiciona trigger e roteamento texto/áudio
 feat(etapa-03): transcrição de áudio com gpt-transcribe
-feat(etapa-04): AI Agent com Claude e memória por cliente
+feat(etapa-04): AI Agent com GPT e memória por cliente
 feat(etapa-05): ferramentas de agenda
 feat(etapa-06): registro em planilha e envio de localização
 feat(etapa-07): passagem para recepção por e-mail

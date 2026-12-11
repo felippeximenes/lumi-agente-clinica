@@ -17,10 +17,14 @@ Colocar o modelo para conversar com a cliente, com memória por número.
 
 > Modo Expression é obrigatório para as variáveis `{{ $now }}` e do contato funcionarem dentro do prompt.
 
-### 2. Chat Model — Anthropic
-- Credencial: Anthropic API
-- Modelo: **Claude Sonnet 5.5** (`claude-sonnet-5-5`)
-- Alternativa mais barata: **Haiku 5.5**, se a clínica recebe muitas perguntas simples e repetidas
+### 2. Chat Model — OpenAI
+- Nó: **OpenAI Chat Model**
+- Credencial: **OpenAI** (a mesma chave usada na transcrição da Etapa 03)
+- Modelo: o mais recente da linha **Sol** disponível na lista do nó — bom equilíbrio entre qualidade e custo para seguir regras e usar ferramentas
+- Alternativa mais barata: linha **Luna**, se a clínica recebe muitas perguntas simples e repetidas
+- Temperature: `0.3` (respostas mais consistentes, menos invenção)
+
+> Vantagem: uma única conta e uma única chave (OpenAI) para o agente **e** para os áudios.
 
 ### 3. Memória — Simple Memory
 | Campo | Valor |

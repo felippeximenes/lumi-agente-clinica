@@ -25,7 +25,7 @@ Registre prints de cada teste em `assets/` — eles vão para o portfólio.
    (PIN de 6 dígitos — guarde, ele é a verificação em duas etapas do número)
 3. **Billing Hub** → cadastrar forma de pagamento (sem ela, os lembretes param após as conversas gratuitas do mês)
 4. Trocar o **Sender Phone Number** em todos os nós de envio **dos dois fluxos**
-5. Anthropic Console → definir **limite de gasto mensal**
+5. OpenAI Platform → Settings → Limits → definir **limite de gasto mensal**
 
 ## Entrega para cliente real
 
@@ -33,7 +33,7 @@ Tudo no nome da clínica, você como administrador:
 - Portfólio empresarial da Meta
 - Conta Google (Calendar, Sheets, Gmail)
 - Planilha
-- Chaves de API (Anthropic, OpenAI)
+- Chave de API (OpenAI)
 
 ## Pronto quando
 

@@ -11,7 +11,7 @@
 - [ ] 02 · Switch texto/áudio
 - [ ] 02 · Webhook inscrito (`subscribed_apps` → success)
 - [ ] 03 · Download de mídia + transcrição `gpt-transcribe`
-- [ ] 04 · AI Agent + Claude Sonnet 5.5 + Simple Memory (20)
+- [ ] 04 · AI Agent + OpenAI GPT + Simple Memory (20)
 - [ ] 05 · ver_ocupados · conferir_horario · marcar_horario
 - [ ] 06 · Planilha "Agendamentos" (6 colunas)
 - [ ] 06 · registrar_planilha · enviar_localizacao · resposta final
@@ -33,7 +33,7 @@
 - [ ] Número definitivo registrado (PIN)
 - [ ] Forma de pagamento no Billing Hub
 - [ ] Sender Phone Number trocado nos 2 fluxos
-- [ ] Limite de gasto na Anthropic
+- [ ] Limite de gasto na OpenAI
 
 ## Portfólio
 - [ ] Workflows exportados e limpos

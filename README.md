@@ -5,7 +5,7 @@
 ![status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 ![n8n](https://img.shields.io/badge/n8n-Cloud-EA4B71)
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-Cloud%20API-25D366)
-![Claude](https://img.shields.io/badge/LLM-Claude%20Sonnet%205.5-D97757)
+![OpenAI](https://img.shields.io/badge/LLM-OpenAI%20GPT-412991)
 
 ---
 
@@ -32,7 +32,7 @@ Um agente que:
 WhatsApp ──► Trigger ──► Switch ──┬─ texto ─► Set(texto) ─┐
                                   └─ áudio ─► Download ─► OpenAI ─► Set(texto) ─┤
                                                                                ▼
-                                                     AI Agent (Claude + memória)
+                                                     AI Agent (GPT + memória)  
                                                      ├─ ver_ocupados        (Calendar)
                                                      ├─ conferir_horario    (Calendar)
                                                      ├─ marcar_horario      (Calendar)
@@ -52,7 +52,7 @@ Schedule 10h ─► Calendar (amanhã) ─► Filter "WhatsApp:" ─► Template
 |---|---|
 | Orquestração | n8n Cloud (timezone `America/Sao_Paulo`) |
 | Canal | WhatsApp Cloud API (Meta) |
-| LLM | Anthropic Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
+| LLM | OpenAI GPT (linha Sol; Luna como opção econômica) |
 | Transcrição | OpenAI `gpt-transcribe` via HTTP Request |
 | Agenda | Google Calendar |
 | Registro | Google Sheets |
@@ -96,7 +96,7 @@ lumi-agente-clinica/
 | n8n Cloud Starter | ~€ 20 (anual, 2.500 execuções) |
 | WhatsApp lembrete (Utility) | ~R$ 0,035 por envio |
 | WhatsApp respostas | grátis até 1.000 conversas/mês |
-| Claude Sonnet 5.5 | US$ 2 / 1M tokens entrada · US$ 10 / 1M saída |
+| OpenAI GPT (Sol) | ~US$ 1 / 1M tokens entrada · ~US$ 5 / 1M saída |
 | Transcrição | US$ 0,0045 por minuto |
 
 > Preços de referência de nov/2026. Confira os valores atuais antes de orçar para um cliente.
