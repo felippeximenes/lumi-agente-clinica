@@ -8,6 +8,12 @@
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-Cloud%20API-25D366)
 ![OpenAI](https://img.shields.io/badge/LLM-OpenAI%20GPT-412991)
 
+<p align="center">
+  <img src="assets/demo-telegram.gif" alt="Conversa com a Lumi no Telegram: áudio pedindo horário, reserva, pino de localização e encaminhamento à recepção" width="360">
+</p>
+
+<p align="center"><i>Áudio → 2 horários livres → reserva segura + pino da clínica → dúvida de saúde encaminhada à recepção (vídeo acelerado 2,5×)</i></p>
+
 ---
 
 ## O problema

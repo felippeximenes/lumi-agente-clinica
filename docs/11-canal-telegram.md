@@ -71,3 +71,10 @@ Teste: 1ª reserva → `reservado=true`; 2ª no mesmo horário → conflito dete
 ### Lembretes pelo Telegram
 O fluxo **Lumi – Lembretes** (todo dia às 10h) agora envia a mensagem pelo bot. No Telegram não há janela de 24h nem template.
 Teste manual: lembrete da drenagem de 16/12 às 15h entregue no Telegram.
+
+### Ajustes de prompt após a gravação (v1.5)
+- Se a cliente já escolheu o horário e deu o nome completo, **reserva direto** (sem pedir confirmação de novo).
+- Dúvida de saúde junto com agendamento: **reserva e avisa a recepção** (não deixa "pendente").
+- **Sem markdown**: o Telegram exibia os `**` literalmente.
+
+Demo final: `assets/demo-telegram.gif` — áudio, 2 horários (desviando das 9h já ocupadas), reserva 10h15 + pino, isotretinoína → recepção, horário mantido.

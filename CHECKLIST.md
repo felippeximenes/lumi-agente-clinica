@@ -54,5 +54,5 @@
 
 ## Portfólio
 - [ ] Workflows exportados e limpos
-- [ ] GIF + prints em `assets/`
+- [x] GIF da conversa no Telegram em `assets/`
 - [ ] README final
