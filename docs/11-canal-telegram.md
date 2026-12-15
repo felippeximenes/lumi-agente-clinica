@@ -41,7 +41,7 @@ Telegram Trigger ─► É áudio? ─┬─ sim ─► Baixar áudio ─► Aju
 | Pedido fora da tabela (histórico de preços) | ✅ E-mail para recepção + linha *Recepção* |
 | Continuação ("Limpeza de pele") | ✅ Usou a memória da conversa |
 | **Áudio** "quero drenagem na quarta à tarde" | ✅ Transcreveu e ofereceu 13h ou 15h |
-| Agendamento completo + pino de localização | ⏳ pendente |
+| Agendamento completo + pino de localização | ✅ "15h, Felippe Ximenes" → conferiu, marcou 15h–16h05, registrou *Confirmado* e enviou o pino |
 
 ## Voltando para o WhatsApp depois
 

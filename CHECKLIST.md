@@ -33,7 +33,7 @@
 - [x] Fluxo "Lumi – Telegram" publicado
 - [x] Texto, memória e recepção
 - [x] Áudio (com ajuste .oga → .ogg)
-- [ ] Agendamento completo + pino de localização
+- [x] Agendamento completo + pino de localização
 - [ ] Resposta de erro amigável quando um passo falhar
 - [ ] Evitar reserva dupla simultânea (sugestão do LinkedIn: gravar "reservando" antes de confirmar)
 
