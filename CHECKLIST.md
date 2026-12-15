@@ -28,6 +28,15 @@
 - [x] 08 · Schedule 10h → Calendar amanhã → Filter → Dados (testado)
 - [ ] 08 · Nó WhatsApp Send Template (depende da Meta)
 
+## Canal Telegram (alternativa)
+- [x] Bot @lumi_agendamento_bot + credencial no n8n
+- [x] Fluxo "Lumi – Telegram" publicado
+- [x] Texto, memória e recepção
+- [x] Áudio (com ajuste .oga → .ogg)
+- [ ] Agendamento completo + pino de localização
+- [ ] Resposta de erro amigável quando um passo falhar
+- [ ] Evitar reserva dupla simultânea (sugestão do LinkedIn: gravar "reservando" antes de confirmar)
+
 ## Testes
 - [ ] Áudio → 2 horários
 - [x] Confirmação → evento + linha (pino depende do WhatsApp)

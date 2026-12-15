@@ -3,6 +3,7 @@
 > Atendente virtual no WhatsApp que entende texto e áudio, consulta o Google Agenda, oferece 2 horários livres, confirma o agendamento, registra na planilha, envia a localização da clínica e lembra a cliente um dia antes.
 
 ![status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![Telegram](https://img.shields.io/badge/canal-Telegram-26A5E4)
 ![n8n](https://img.shields.io/badge/n8n-Cloud-EA4B71)
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-Cloud%20API-25D366)
 ![OpenAI](https://img.shields.io/badge/LLM-OpenAI%20GPT-412991)
@@ -73,6 +74,7 @@ Schedule 10h ─► Calendar (amanhã) ─► Filter "WhatsApp:" ─► Template
 | 08 | [Lembrete um dia antes](docs/08-lembrete.md) | 25 min |
 | 09 | [Testes e entrega](docs/09-testes-e-entrega.md) | 30 min |
 | 10 | [Publicação no portfólio](docs/10-portfolio.md) | — |
+| 11 | [Canal Telegram (alternativa gratuita)](docs/11-canal-telegram.md) | 20 min |
 
 Apoio: [`prompts/system-prompt.md`](prompts/system-prompt.md) · [`prompts/tool-descriptions.md`](prompts/tool-descriptions.md) · [`CHECKLIST.md`](CHECKLIST.md)
 
