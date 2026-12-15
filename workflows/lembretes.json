@@ -121,18 +121,21 @@
       }
     },
     {
-      "id": "c9390b66-1622-427f-973b-ce789c20bc1f",
-      "name": "Nota WhatsApp",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
+      "id": "b1f0a9a2-0000-4000-8000-000000000001",
+      "name": "Enviar lembrete",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
       "position": [
-        940,
-        -80
+        960,
+        0
       ],
+      "onError": "continueRegularOutput",
       "parameters": {
-        "width": 340,
-        "height": 220,
-        "content": "## Próximo nó: WhatsApp\nQuando o número oficial estiver ativo, adicionar aqui:\n**WhatsApp Business Cloud → Send Template**\n- Template: `lembrete_horario` (Utility, pt_BR)\n- Destinatário: `{{ $json.whatsapp }}`\n- Body: nome · procedimento · hora"
+        "chatId": "={{ $json.whatsapp }}",
+        "text": "=Oi, {{ $json.nome }}! 😊 Passando para lembrar do seu horário de {{ $json.procedimento }} amanhã às {{ $json.hora }} na Clínica Bella Pele.\nSe precisar remarcar, é só responder esta mensagem.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
       }
     }
   ],
@@ -164,6 +167,17 @@
         [
           {
             "node": "Dados do lembrete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados do lembrete": {
+      "main": [
+        [
+          {
+            "node": "Enviar lembrete",
             "type": "main",
             "index": 0
           }

@@ -34,8 +34,9 @@
 - [x] Texto, memória e recepção
 - [x] Áudio (com ajuste .oga → .ogg)
 - [x] Agendamento completo + pino de localização
-- [ ] Resposta de erro amigável quando um passo falhar
-- [ ] Evitar reserva dupla simultânea (sugestão do LinkedIn: gravar "reservando" antes de confirmar)
+- [x] Resposta de erro amigável quando um passo falhar
+- [x] Reserva segura: sub-fluxo grava → confere → desfaz se houver conflito
+- [x] Lembretes pelo Telegram (todo dia às 10h)
 
 ## Testes
 - [ ] Áudio → 2 horários

@@ -47,3 +47,27 @@ Telegram Trigger ─► É áudio? ─┬─ sim ─► Baixar áudio ─► Aju
 
 Trocar `Telegram Trigger` → `WhatsApp Trigger`, `Baixar áudio` → download de mídia do WhatsApp,
 `Responder` e `enviar_localizacao` → nós do WhatsApp Business Cloud, e "Telegram" → "WhatsApp" no prompt.
+
+## Robustez (15/12/2026)
+
+### Resposta amigável em caso de erro
+`Baixar áudio`, `Ajustar formato`, `Transcrever` e `Lumi` usam **On Error → Continue (using error output)**.
+Se qualquer um falhar, o nó **Responder erro** envia: *"Desculpe, tive um probleminha para entender sua mensagem agora. Pode me escrever de novo?"* — a cliente nunca fica sem resposta.
+
+### Reserva segura (sem horário duplicado)
+Sugestão recebida no LinkedIn: conferir e gravar são dois passos separados; duas clientes podem conferir o mesmo horário no mesmo segundo.
+Solução: a ferramenta `marcar_horario` virou **`reservar_horario`**, que chama o sub-fluxo **Lumi – Reservar horário** (`workflows/reservar-horario.md`):
+
+```
+Pedido de reserva ─► Criar evento ─► Eventos no horário ─► Checar conflito ─► Teve conflito?
+                                                                              ├─ sim ─► Desfazer reserva ─► reservado=false
+                                                                              └─ não ─► reservado=true
+```
+
+**Grava primeiro, confere depois.** Se outro evento ocupa o horário, a própria reserva é desfeita e a Lumi pede desculpas e oferece 2 novos horários.
+No pior caso (duas reservas no mesmo milissegundo) as duas se desfazem — nunca ficam duas clientes no mesmo horário.
+Teste: 1ª reserva → `reservado=true`; 2ª no mesmo horário → conflito detectado, evento removido, `reservado=false`.
+
+### Lembretes pelo Telegram
+O fluxo **Lumi – Lembretes** (todo dia às 10h) agora envia a mensagem pelo bot. No Telegram não há janela de 24h nem template.
+Teste manual: lembrete da drenagem de 16/12 às 15h entregue no Telegram.

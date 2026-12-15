@@ -1,6 +1,6 @@
 # Lumi — Agente de IA para agendamento de clínicas de estética
 
-> Atendente virtual no WhatsApp que entende texto e áudio, consulta o Google Agenda, oferece 2 horários livres, confirma o agendamento, registra na planilha, envia a localização da clínica e lembra a cliente um dia antes.
+> Atendente virtual (Telegram hoje, WhatsApp em breve) que entende texto e áudio, consulta o Google Agenda, oferece 2 horários livres, confirma o agendamento, registra na planilha, envia a localização da clínica e lembra a cliente um dia antes.
 
 ![status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 ![Telegram](https://img.shields.io/badge/canal-Telegram-26A5E4)
@@ -22,7 +22,7 @@ Um agente que:
 2. Transcreve áudios automaticamente
 3. Consulta a agenda real da profissional e oferece **exatamente 2 horários livres**
 4. Confere o horário de novo antes de marcar (evita conflito)
-5. Cria o evento no **Google Agenda**, registra na **planilha** e envia o **pino de localização**
+5. **Reserva com segurança** (grava, confere e desfaz se outra cliente pegou o mesmo horário), registra na **planilha** e envia o **pino de localização**
 6. Passa para a recepção (por e-mail) tudo que for saúde, reclamação, remarcação ou fora do escopo
 7. Envia **lembrete automático** um dia antes, às 10h
 
@@ -52,7 +52,7 @@ Schedule 10h ─► Calendar (amanhã) ─► Filter "WhatsApp:" ─► Template
 | Camada | Ferramenta |
 |---|---|
 | Orquestração | n8n Cloud (timezone `America/Sao_Paulo`) |
-| Canal | WhatsApp Cloud API (Meta) |
+| Canal | Telegram Bot API (atual) · WhatsApp Cloud API (planejado) |
 | LLM | OpenAI GPT (linha Sol; Luna como opção econômica) |
 | Transcrição | OpenAI `gpt-transcribe` via HTTP Request |
 | Agenda | Google Calendar |
